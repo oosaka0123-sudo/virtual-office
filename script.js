@@ -21,7 +21,10 @@
       overlay.classList.toggle('open',open); overlay.inert=!open; overlay.setAttribute('aria-hidden',String(!open));
       toggle.setAttribute('aria-expanded',String(open)); toggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
       document.body.style.overflow=open?'hidden':'';
-      if(open) requestAnimationFrame(()=>close.focus()); else toggle.focus();
+      if(open){
+        const focusClose=()=>{if(overlay.classList.contains('open')&&!overlay.contains(document.activeElement))close.focus({preventScroll:true});};
+        focusClose(); requestAnimationFrame(focusClose); setTimeout(focusClose,80);
+      }else toggle.focus({preventScroll:true});
     };
     toggle.addEventListener('click',()=>setMenu(!overlay.classList.contains('open')));
     close.addEventListener('click',()=>setMenu(false));
