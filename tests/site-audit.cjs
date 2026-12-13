@@ -19,3 +19,10 @@ assert.match(fs.readFileSync('favicon.svg','utf8'),/<svg\b/);
 const result={textContent:''},inputs={};const doc={querySelector:s=>s==='#cResult'?result:inputs[s]||null,querySelectorAll:()=>[]};const context={document:doc,location:{pathname:'/compare/'},matchMedia:()=>({matches:true}),window:{},Intl};vm.runInNewContext(fs.readFileSync('script.js','utf8'),context);
 for(const [m,s,p,want] of [[1650,0,500,'\uffe525,800'],[-1,100,2.9,'\uffe5124'],[0,0,0,'\uffe50']]){for(const [k,v] of Object.entries({'#cMonthly':m,'#cSetup':s,'#cPost':p}))inputs[k]={value:String(v)};context.window.calc();assert.equal(result.textContent,want);}
 console.log(JSON.stringify({pages:html.length,internalReferences:links,affiliateLinks:ads,calculatorTests:3,failures},null,2));if(failures.length)process.exitCode=1;
+
+const operators=JSON.parse(fs.readFileSync('data/operators.json','utf8'));
+const comparison=fs.readFileSync('compare/index.html','utf8');
+const dmm=operators.find(o=>o.name.startsWith('DMM'));
+assert.equal(dmm.reg,2530);
+assert.match(comparison,/<th scope="row">DMM[^<]*<\/th><td>660円（登記不可）<\/td><td><b>2,530円〜<\/b>/);
+assert.ok(dmm.note.includes('法人登記不可'));
